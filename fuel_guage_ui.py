@@ -1,8 +1,5 @@
 # -*- coding: utf-8 -*-
-import threading
-import time
 
-from PySide6 import QtWidgets
 ################################################################################
 ## Form generated from reading UI file 'fuel_guage_ui.ui'
 ##
@@ -11,6 +8,8 @@ from PySide6 import QtWidgets
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
 
+import time
+from PySide6 import QtWidgets
 from PySide6.QtCore import (QCoreApplication, QDate, QDateTime, QLocale,
                             QMetaObject, QObject, QPoint, QRect,
                             QSize, QTime, QUrl, Qt, Signal, QThread, QTimer)
@@ -23,20 +22,20 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QHBoxLayout, QHeaderView
                                QLabel, QLineEdit, QMainWindow, QMenu,
                                QMenuBar, QPushButton, QSizePolicy, QStatusBar,
                                QTabWidget, QTableWidget, QTableWidgetItem, QTextEdit,
-                               QVBoxLayout, QWidget, QMessageBox, QCheckBox, QFileDialog)
+                               QVBoxLayout, QWidget, QMessageBox, QCheckBox, QFileDialog, QPlainTextEdit)
 from Read_csv import Csv_Data
 
 Case_Title=['No.','Temperature(C)', 'DelayTime(S)', 'SOC(%)', 'CutOff Volt(V)', 'HoldTime(S)', 'Charge/Discharge']
 
 class Ui_MainWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, ):
         super().__init__()
-        self.flags_all_= False
+        self.flags_all_=False
         self.setupUi(self)
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(730, 583)
+        MainWindow.resize(804, 583)
         self.actioncsv = QAction(MainWindow)
         self.actioncsv.setObjectName(u"actioncsv")
         self.actionpath = QAction(MainWindow)
@@ -162,7 +161,8 @@ class Ui_MainWindow(QMainWindow):
         self.horizontalLayout = QHBoxLayout()
         self.horizontalLayout.setObjectName(u"horizontalLayout")
         self.comboBox_2 = QComboBox(self.tab)
-        self.comboBox_2.addItems(["USB", "IP"])
+        self.comboBox_2.addItem("")
+        self.comboBox_2.addItem("")
         self.comboBox_2.setObjectName(u"comboBox_2")
 
         self.horizontalLayout.addWidget(self.comboBox_2)
@@ -191,24 +191,28 @@ class Ui_MainWindow(QMainWindow):
         self.horizontalLayout_10 = QHBoxLayout()
         self.horizontalLayout_10.setObjectName(u"horizontalLayout_10")
         self.comboBox_5 = QComboBox(self.tab_3)
-        self.comboBox_5.addItems(['right', 'left'])
+        self.comboBox_5.addItem("")
+        self.comboBox_5.addItem("")
         self.comboBox_5.setObjectName(u"comboBox_5")
 
         self.horizontalLayout_10.addWidget(self.comboBox_5)
 
-        self.lineEdit_11 = QLineEdit(self.tab_3)
-        self.lineEdit_11.setObjectName(u"lineEdit_11")
+        self.comboBox_6 = QComboBox(self.tab_3)
+        self.comboBox_6.addItem("")
+        self.comboBox_6.setObjectName(u"comboBox_6")
 
-        self.horizontalLayout_10.addWidget(self.lineEdit_11)
+        self.horizontalLayout_10.addWidget(self.comboBox_6)
 
-        self.lineEdit_12 = QLineEdit(self.tab_3)
-        self.lineEdit_12.setObjectName(u"lineEdit_12")
+        self.comboBox_7 = QComboBox(self.tab_3)
+        self.comboBox_7.addItem("")
+        self.comboBox_7.addItem("")
+        self.comboBox_7.setObjectName(u"comboBox_7")
 
-        self.horizontalLayout_10.addWidget(self.lineEdit_12)
+        self.horizontalLayout_10.addWidget(self.comboBox_7)
 
         self.horizontalLayout_10.setStretch(0, 2)
-        self.horizontalLayout_10.setStretch(1, 3)
-        self.horizontalLayout_10.setStretch(2, 3)
+        self.horizontalLayout_10.setStretch(1, 2)
+        self.horizontalLayout_10.setStretch(2, 2)
 
         self.verticalLayout_7.addLayout(self.horizontalLayout_10)
 
@@ -234,6 +238,14 @@ class Ui_MainWindow(QMainWindow):
 
         self.horizontalLayout_11.addWidget(self.lineEdit_5)
 
+        self.pushButton_12 = QPushButton(self.tab_3)
+        self.pushButton_12.setObjectName(u"pushButton_12")
+
+        self.horizontalLayout_11.addWidget(self.pushButton_12)
+
+        self.horizontalLayout_11.setStretch(0, 1)
+        self.horizontalLayout_11.setStretch(1, 3)
+        self.horizontalLayout_11.setStretch(2, 1)
 
         self.verticalLayout_7.addLayout(self.horizontalLayout_11)
 
@@ -264,13 +276,19 @@ class Ui_MainWindow(QMainWindow):
 
         self.horizontalLayout_7.addWidget(self.lineEdit_4)
 
+        self.pushButton_13 = QPushButton(self.tab_4)
+        self.pushButton_13.setObjectName(u"pushButton_13")
+
+        self.horizontalLayout_7.addWidget(self.pushButton_13)
+
 
         self.verticalLayout_4.addLayout(self.horizontalLayout_7)
 
         self.horizontalLayout_6 = QHBoxLayout()
         self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
         self.comboBox_3 = QComboBox(self.tab_4)
-        self.comboBox_3.addItems(["Uart", "IP"])
+        self.comboBox_3.addItem("")
+        self.comboBox_3.addItem("")
         self.comboBox_3.setObjectName(u"comboBox_3")
 
         self.horizontalLayout_6.addWidget(self.comboBox_3)
@@ -350,18 +368,20 @@ class Ui_MainWindow(QMainWindow):
 
         self.verticalLayout_2.addWidget(self.tabWidget)
 
-        self.textEdit = QTextEdit(self.widget_2)
-        self.textEdit.setObjectName(u"textEdit")
+        self.plainTextEdit = QPlainTextEdit(self.widget_2)
+        self.plainTextEdit.setObjectName(u"plainTextEdit")
         sizePolicy6 = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Minimum)
         sizePolicy6.setHorizontalStretch(0)
         sizePolicy6.setVerticalStretch(0)
-        sizePolicy6.setHeightForWidth(self.textEdit.sizePolicy().hasHeightForWidth())
-        self.textEdit.setSizePolicy(sizePolicy6)
-        self.textEdit.setMinimumSize(QSize(0, 2))
-        self.textEdit.setMaximumSize(QSize(16777215, 16777215))
+        sizePolicy6.setHeightForWidth(self.plainTextEdit.sizePolicy().hasHeightForWidth())
+        self.plainTextEdit.setSizePolicy(sizePolicy6)
+        self.plainTextEdit.setMinimumSize(QSize(0, 2))
+        self.plainTextEdit.setMaximumSize(QSize(16777215, 16777215))
 
-        self.verticalLayout_2.addWidget(self.textEdit)
+        self.verticalLayout_2.addWidget(self.plainTextEdit)
+
         self.tableWidget = QTableWidget(self.widget_2)
+
         self.tableWidget.setObjectName(u"tableWidget")
         sizePolicy7 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         sizePolicy7.setHorizontalStretch(10)
@@ -373,6 +393,7 @@ class Ui_MainWindow(QMainWindow):
         self.tableWidget.horizontalHeader().setProperty("showSortIndicator", False)
 
         self.verticalLayout_2.addWidget(self.tableWidget)
+
         self.verticalLayout_2.setStretch(0, 4)
         self.verticalLayout_2.setStretch(1, 2)
         self.verticalLayout_2.setStretch(2, 5)
@@ -417,7 +438,7 @@ class Ui_MainWindow(QMainWindow):
         MainWindow.setStatusBar(self.statusbar)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
-        self.menubar.setGeometry(QRect(0, 0, 730, 33))
+        self.menubar.setGeometry(QRect(0, 0, 804, 33))
         self.menuHelp = QMenu(self.menubar)
         self.menuHelp.setObjectName(u"menuHelp")
         self.menuHELP = QMenu(self.menubar)
@@ -429,12 +450,16 @@ class Ui_MainWindow(QMainWindow):
 
         self.retranslateUi(MainWindow)
 
-        self.tabWidget.setCurrentIndex(0)
-
+        self.tabWidget.setCurrentIndex(4)
 
         QMetaObject.connectSlotsByName(MainWindow)
         self.setting_table_view()
         # self.fill_tables_data()
+        self.comboBox_2.addItems(['USB','IP'])
+        self.comboBox_5.addItems(['right','left'])
+        self.comboBox_6.addItems(['1'])
+        self.comboBox_7.addItems(['Charge','Discharge'])
+        self.comboBox_3.addItems(['USB','IP'])
         self.pushButton_4.clicked.connect(self.get_checked_rows)
         self.pushButton.clicked.connect(self.add_new_row)
         self.pushButton_2.clicked.connect(self.delete_checked_rows)
@@ -664,6 +689,8 @@ class Ui_MainWindow(QMainWindow):
         self.file_path = QFileDialog.getOpenFileName(self, '选择文件', '', 'CSV Files (*.csv)')[0]
         if self.file_path:
             self.lineEdit_10.setText(self.file_path)
+
+
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
         self.actioncsv.setText(QCoreApplication.translate("MainWindow", u"csv", None))
@@ -683,14 +710,15 @@ class Ui_MainWindow(QMainWindow):
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), QCoreApplication.translate("MainWindow", u"ADB_DEV", None))
         self.label.setText(QCoreApplication.translate("MainWindow", u" Chanel_1:", None))
         self.label_2.setText(QCoreApplication.translate("MainWindow", u" Chanel_2:", None))
-
         self.pushButton_7.setText(QCoreApplication.translate("MainWindow", u"Flash", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab), QCoreApplication.translate("MainWindow", u"DAQ", None))
 
         self.label_7.setText(QCoreApplication.translate("MainWindow", u"IP:", None))
+        self.pushButton_12.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_3), QCoreApplication.translate("MainWindow", u"PLC", None))
         self.label_3.setText(QCoreApplication.translate("MainWindow", u"Set_TEM", None))
         self.label_4.setText(QCoreApplication.translate("MainWindow", u"Target_TEM", None))
+        self.pushButton_13.setText(QCoreApplication.translate("MainWindow", u"Run_Chamber", None))
 
         self.pushButton_8.setText(QCoreApplication.translate("MainWindow", u"Flash", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_4), QCoreApplication.translate("MainWindow", u"Chamber", None))
@@ -698,7 +726,6 @@ class Ui_MainWindow(QMainWindow):
         self.pushButton_11.setText(QCoreApplication.translate("MainWindow", u"Add_TestCase", None))
         self.pushButton_6.setText(QCoreApplication.translate("MainWindow", u"Save_Path", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_5), QCoreApplication.translate("MainWindow", u"FilePath", None))
-
 
         __sortingEnabled = self.tableWidget.isSortingEnabled()
         self.tableWidget.setSortingEnabled(False)
