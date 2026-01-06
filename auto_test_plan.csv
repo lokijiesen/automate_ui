@@ -1,5 +1,0 @@
-NO.,Temperature(C),DelayTime(S),SOC(%),CutOff_Volt(V),HoldTime(S),Charge/Discharge
-,25,600,1,3.5,0,Charge
-,25,600,1,3.5,0,Discharge
-,25,600,1,3.5,0,Charge
-,25,600,1,3.5,0,Discharge
