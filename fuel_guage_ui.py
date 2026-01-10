@@ -27,7 +27,7 @@ from Read_csv import Csv_Data
 
 Case_Title=['No.','Temperature(C)', 'DelayTime(S)', 'SOC(%)', 'CutOff Volt(V)', 'HoldTime(S)', 'Charge/Discharge']
 
-class Ui_MainWindow(QMainWindow):
+class Ui_Fuel_Gauge_MainWindow(QMainWindow):
     def __init__(self, ):
         super().__init__()
         self.flags_all_=False
@@ -740,12 +740,12 @@ class Ui_MainWindow(QMainWindow):
         self.menuHELP.setTitle(QCoreApplication.translate("MainWindow", u"Help", None))
     # retranslateUi
 
-if __name__ == "__main__":
-    import sys
-    app = QApplication(sys.argv)
-    app.setStyle("WindowsVista")  # Fusion是一个跨平台的浅色样式
-    MainWindow = QMainWindow()
-    ui = Ui_MainWindow()
-    ui.setupUi(MainWindow)
-    MainWindow.show()
-    sys.exit(app.exec_())
+# if __name__ == "__main__":
+#     import sys
+#     app = QApplication(sys.argv)
+#     app.setStyle("WindowsVista")  # Fusion是一个跨平台的浅色样式
+#     MainWindow = QMainWindow()
+#     ui = Ui_Fuel_Gauge_MainWindow()
+#     ui.setupUi(MainWindow)
+#     MainWindow.show()
+#     sys.exit(app.exec_())
